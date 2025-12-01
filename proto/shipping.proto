@@ -1,13 +1,15 @@
 syntax = "proto3";
 
-service ShippingService {
-    rpc GetShippingRate(ShippingPayload) returns (ShippingResponse) {}
-}
+package shipping;
 
-message ShippingPayload {
-    string cep = 1;
+message ShippingPayLoad {
+  string cep = 1;
 }
 
 message ShippingResponse {
-    float value = 1;
+  float price = 1;
+}
+
+service ShippingService {
+  rpc GetShippingRate (ShippingPayLoad) returns (ShippingResponse) {}
 }
